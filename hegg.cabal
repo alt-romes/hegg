@@ -1,7 +1,7 @@
 cabal-version:      2.4
 name:               hegg
 version:            0.6.0.0
-Tested-With:        GHC ==9.10.1 || ==9.8.4 || ==9.6.7
+Tested-With:        GHC ==9.14.1 || ==9.12.2 || ==9.10.3 || ==9.8.4 || ==9.6.7
 synopsis:           Fast equality saturation in Haskell
 
 description:        Fast equality saturation and equality graphs based on "egg:
@@ -102,7 +102,7 @@ library
     -- base-4.13, because foldMap' is used.
     build-depends:    base         >= 4.13 && < 5,
                       transformers >= 0.4 && < 0.8,
-                      containers   >= 0.4 && < 0.8
+                      containers   >= 0.4 && < 0.9
     if flag(vizdot)
         build-depends: graphviz >= 2999.20 && < 2999.21,
                        text
@@ -127,9 +127,9 @@ test-suite hegg-test
     build-depends:    base,
                       hegg,
                       containers,
-                      tasty            >= 1.4 && < 1.5,
+                      tasty            >= 1.4 && < 1.6,
                       tasty-hunit      >= 0.10 && < 0.11,
-                      tasty-quickcheck >= 0.10 && < 0.11
+                      tasty-quickcheck >= 0.10 && < 0.12
 
 benchmark hegg-bench
   default-language: Haskell2010
@@ -142,7 +142,7 @@ benchmark hegg-bench
                   tasty,
                   tasty-hunit,
                   tasty-quickcheck,
-                  tasty-bench >= 0.2 && < 0.4,
+                  tasty-bench >= 0.2 && < 0.6,
                   deepseq >= 1.4 && < 1.6
   ghc-options:    -with-rtsopts=-A32m
   if impl(ghc >= 8.6)

@@ -6,6 +6,24 @@ on:
 
 name: test
 jobs:
+  runhaskell14:
+    name: Test GHC 9.14
+    runs-on: ubuntu-latest # or macOS-latest, or windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: haskell-actions/setup@v2
+        with:
+          ghc-version: '9.14.1'
+      - run: cabal test
+  runhaskell12:
+    name: Test GHC 9.12
+    runs-on: ubuntu-latest # or macOS-latest, or windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: haskell-actions/setup@v2
+        with:
+          ghc-version: '9.12.2'
+      - run: cabal test
   runhaskell10:
     name: Test GHC 9.10
     runs-on: ubuntu-latest # or macOS-latest, or windows-latest

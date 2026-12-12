@@ -1,6 +1,6 @@
 # Revision history for hegg
 
-## Unreleased
+## 0.7.0.0 -- 2026-12-12
 
 * `CostFunction`s now have access to the analysis of the node being considered
   as well as the costs of its children:
@@ -24,6 +24,10 @@
   to a right-hand-side computed by a Haskell function of the matching
   substitution and `EGraph`.
 
+* Add `TracingScheduler` to debug rewrite rules when doing equality saturation.
+  It will use the wrapped scheduler but log all rules matched.
+
+* Various fixes to improve when saturation is considered to be reached
 
 ## 0.6.0.0 -- 2024-07-13
 
